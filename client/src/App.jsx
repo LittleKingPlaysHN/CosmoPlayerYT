@@ -21,7 +21,7 @@ import {
   trackKey,
 } from "./api.js";
 import { GENRES } from "./genres.js";
-import { createPresence, buildActivity } from "../presence.js";
+import { createPresence, buildActivity } from "./presence.js";
 
 import {
   BackIcon,
@@ -70,14 +70,6 @@ const LS_PRESENCE = "mc-presence";
 const LS_SYNCED = "mc-synced-user";
 const DEFAULT_ACCENT = "#892bfd";
 const YT_SCRIPT = "https://www.youtube.com/iframe_api";
-
-// ...
-useEffect(() => {
-  if (!presenceEnabled) return;
-  const presence = createPresence({ onStatus: setPresenceStatus });
-  presence.set(currentTrack ? buildActivity(currentTrack, { currentTime, duration }) : null);
-  return () => presence.stop();
-}, [presenceEnabled, currentTrack, currentTime, duration]);
 
 function loadJson(key, fallback) {
   try {
@@ -1678,7 +1670,12 @@ function presenceLabel(status, es) {
     authorizing: es ? "Acepta el permiso en la ventana de Discord" : "Accept the prompt in the Discord window",
     connected: es ? "Conectado: se mostrará mientras reproduces" : "Connected: shown while you play",
     reconnecting: es ? `Discord cerró la conexión${detail ? ` (código ${detail})` : ""}. Reintentando…` : `Discord closed the connection${detail ? ` (code ${detail})` : ""}. Retrying…`,
-    "no-discord": es ? "No encuentro Discord de escritorio abierto en este equipo" : "Can’t find the Discord desktop app on this device",
+    "no-discord": /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+      ? (es ? "No encuentro Discord de escritorio abierto en este equipo" : "Can’t find the Discord desktop app on this device")
+      : (es ? "La presencia solo funciona abriendo Cosmo en tu PC (localhost:3000); en la web publicada no está disponible" : "Presence only works when Cosmo runs on your PC (localhost:3000); it isn’t available on the published site"),
+    "needs-session": es ? "Inicia sesión con Discord para usar la presencia" : "Sign in with Discord to use presence",
+    "needs-auth": es ? "Acepta el permiso en la ventana de Discord" : "Accept the prompt in the Discord window",
+    linking: es ? "Acepta el permiso en la ventana de Discord" : "Accept the prompt in the Discord window",
     error: errors[detail] || (es ? `No se pudo conectar${detail ? `: ${detail}` : ""}` : `Couldn’t connect${detail ? `: ${detail}` : ""}`),
   };
   return map[kind] || "";

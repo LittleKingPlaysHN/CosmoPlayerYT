@@ -452,7 +452,7 @@ export async function handleApi(req, res) {
   const p = u.pathname;
   const q = Object.fromEntries(u.searchParams.entries());
 
-  if (p.startsWith("/api/auth/") || p.startsWith("/api/user/") || p === "/api/discord/rpc-token") {
+  if (p.startsWith("/api/auth/") || p.startsWith("/api/user/") || p === "/api/discord/rpc-token" || p.startsWith("/api/presence")) {
     return handleAuth(req, res, u, { json, send });
   }
 

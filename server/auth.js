@@ -1,6 +1,7 @@
 
 import crypto from "crypto";
 import { dbConfigured, upsertUser, getUser, getUserData, saveUserData } from "./db.js";
+import { setActivity, linkPresence, revokePresence, sanitizeActivity } from "./presence.js";
 
 const COOKIE = "cosmo_session";
 const STATE_COOKIE = "cosmo_oauth";
@@ -88,6 +89,10 @@ async function tokenRequest(params) {
 
 const sanitizeList = (v, max) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object").slice(0, max) : []);
 
+const statusFor = (err) =>
+  err.code === "no-discord" ? 503 : err.code === "relink" ? 409 : err.status || 500;
+
+
 export async function handleAuth(req, res, url, { json, send }) {
   const p = url.pathname;
 
@@ -135,7 +140,7 @@ export async function handleAuth(req, res, url, { json, send }) {
     }
   }
 
-if (p === "/api/auth/logout" && req.method === "POST") {
+  if (p === "/api/auth/logout" && req.method === "POST") {
     const id = readSession(req);
     if (id) revokePresence(id).catch(() => {});
     return send(res, 200, { ok: true }, { "Content-Type": "application/json; charset=utf-8", "Set-Cookie": cookie(req, COOKIE, "", 0) });
@@ -171,6 +176,29 @@ if (p === "/api/auth/logout" && req.method === "POST") {
       return json(res, 200, { access_token: t.access_token, refresh_token: t.refresh_token, expires_in: t.expires_in });
     } catch (err) {
       return json(res, err.status || 400, { error: err.message });
+    }
+  }
+
+  if (p === "/api/presence" && req.method === "POST") {
+    const id = readSession(req);
+    if (!id) return json(res, 401, { error: "no-session" });
+    try {
+      const body = await readBody(req, 20_000);
+      await setActivity(id, sanitizeActivity(body.activity));
+      return json(res, 200, { ok: true });
+    } catch (err) {
+      return json(res, statusFor(err), { error: err.code || "error" });
+    }
+  }
+
+  if (p === "/api/presence/link" && req.method === "POST") {
+    const id = readSession(req);
+    if (!id) return json(res, 401, { error: "no-session" });
+    try {
+      await linkPresence(id);
+      return json(res, 200, { ok: true });
+    } catch (err) {
+      return json(res, statusFor(err), { error: err.code || "error" });
     }
   }
 
