@@ -4,7 +4,6 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { handleAuth } from "./auth.js";
-import { setActivity } from "./presence.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -448,24 +447,13 @@ function serveStatic(req, res) {
   });
 }
 
-async function handleApi(req, res) {
+export async function handleApi(req, res) {
   const u = parseUrl(req);
   const p = u.pathname;
   const q = Object.fromEntries(u.searchParams.entries());
 
   if (p.startsWith("/api/auth/") || p.startsWith("/api/user/") || p === "/api/discord/rpc-token") {
     return handleAuth(req, res, u, { json, send });
-  }
-
-  if (p === "/api/presence" && req.method === "POST") {
-    const ip = req.socket.remoteAddress || "";
-    if (!/^(::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(ip)) return json(res, 403, { error: "local-only" });
-    let raw = "";
-    for await (const c of req) { raw += c; if (raw.length > 20000) return json(res, 413, { error: "too-large" }); }
-    let body = {};
-    try { body = JSON.parse(raw || "{}"); } catch {}
-    const r = await setActivity(process.env.DISCORD_CLIENT_ID, body.activity);
-    return json(res, r.ok ? 200 : 503, r);
   }
 
   if (p === "/api/health") return json(res, 200, { ok: true, player: "iframe+audio" });
@@ -675,6 +663,9 @@ const server = http.createServer(async (req, res) => {
 process.on("uncaughtException", (e) => console.error("uncaught", e));
 process.on("unhandledRejection", (e) => console.error("unhandled", e));
 
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Monochrome listening on ${PORT} (YouTube iframe mode)`);
-});
+// En Vercel no se abre puerto: las rutas /api/* las atiende api/[...path].js
+if (!process.env.VERCEL) {
+  server.listen(PORT, "0.0.0.0", () => {
+    console.log(`Monochrome listening on ${PORT} (YouTube iframe mode)`);
+  });
+}
