@@ -135,7 +135,9 @@ export async function handleAuth(req, res, url, { json, send }) {
     }
   }
 
-  if (p === "/api/auth/logout" && req.method === "POST") {
+if (p === "/api/auth/logout" && req.method === "POST") {
+    const id = readSession(req);
+    if (id) revokePresence(id).catch(() => {});
     return send(res, 200, { ok: true }, { "Content-Type": "application/json; charset=utf-8", "Set-Cookie": cookie(req, COOKIE, "", 0) });
   }
 

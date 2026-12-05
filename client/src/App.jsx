@@ -21,7 +21,7 @@ import {
   trackKey,
 } from "./api.js";
 import { GENRES } from "./genres.js";
-import { createPresence, buildActivity } from "./presence.js";
+import { linkPresence, setActivity, revokePresence, sanitizeActivity } from "./presence.js";
 import {
   BackIcon,
   BrowseIcon,
@@ -69,6 +69,9 @@ const LS_PRESENCE = "mc-presence";
 const LS_SYNCED = "mc-synced-user";
 const DEFAULT_ACCENT = "#892bfd";
 const YT_SCRIPT = "https://www.youtube.com/iframe_api";
+
+const statusFor = (err) =>
+  err.code === "no-discord" ? 503 : err.code === "relink" ? 409 : err.status || 500;
 
 function loadJson(key, fallback) {
   try {

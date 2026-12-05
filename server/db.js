@@ -82,6 +82,20 @@ export async function getUserData(id) {
   };
 }
 
+export async function getRpcToken(id) {
+  const { rows } = await pool.query("SELECT rpc_token FROM users WHERE discord_id = $1", [id]);
+  return rows[0]?.rpc_token || null;
+}
+
+export async function setRpcToken(id, sealed) {
+  await pool.query("UPDATE users SET rpc_token = $1 WHERE discord_id = $2", [sealed, id]);
+}
+
+export async function clearRpcToken(id) {
+  await pool.query("UPDATE users SET rpc_token = NULL WHERE discord_id = $1", [id]);
+}
+
+
 export async function saveUserData(id, d) {
   const pool = await getPool();
   if (!pool) return;
