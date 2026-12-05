@@ -2,7 +2,7 @@
 // Requiere Discord abierto en el mismo equipo donde corre este servidor.
 import crypto from "node:crypto";
 import net from "node:net";
-import { getRpcToken, setRpcToken, clearRpcToken } from "./db.js";
+import { getRpcToken, setRpcToken, clearRpcToken } from "./src/server/db.js";
 
 const API = "https://discord.com/api/v10";
 const RPC_SCOPES = "identify rpc rpc.activities.write";
