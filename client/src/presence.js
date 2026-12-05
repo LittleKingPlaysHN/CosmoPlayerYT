@@ -1,6 +1,3 @@
-// Presencia "Escuchando …" en Discord. Dos caminos, el primero que funcione:
-//  1) Ayudante local (npm run rpc) -> IPC con Discord de escritorio. No depende de RPC Origins.
-//  2) RPC por WebSocket directo desde el navegador (requiere el origen en RPC Origins).
 // Presencia "Escuchando …" en Discord usando el RPC local del cliente de escritorio
 // (ws://127.0.0.1:6463). Requiere: Discord de escritorio abierto en el mismo equipo y el scope
 // rpc.activities.write (Discord lo permite al dueño y a los "testers" de la app, o a apps aprobadas).
@@ -8,7 +5,7 @@ const PORTS = [6463, 6464, 6465, 6466, 6467, 6468, 6469, 6470, 6471, 6472];
 const TOKEN_KEY = "mc-rpc-token";
 const SCOPES = ["rpc.activities.write"];
 
-function createBrowserRpc({ clientId, onStatus = () => {} }) {
+export function createPresence({ clientId, onStatus = () => {} }) {
   let ws = null;
   let authed = false;
   let stopped = false;
@@ -127,67 +124,6 @@ function createBrowserRpc({ clientId, onStatus = () => {} }) {
       try { if (authed) ws.send(JSON.stringify({ cmd: "SET_ACTIVITY", args: { activity: null }, nonce: crypto.randomUUID() })); } catch { /* nada */ }
       try { ws?.close(); } catch { /* nada */ }
       status("off");
-    },
-  };
-}
-
-
-// ---- Ayudante local (npm run rpc): funciona aunque Discord rechace el origen de la web ----
-const HELPER = "http://127.0.0.1:6480";
-
-export function createPresence({ clientId, onStatus = () => {} }) {
-  let stopped = false;
-  let helperUp = false;
-  let wanted = null;
-  let rpc = null;
-  let timer = null;
-  let last = "";
-
-  const status = (s, d) => { const k = d ? `${s}:${d}` : s; if (k !== last) { last = k; onStatus(s, d); } };
-
-  const ping = async () => {
-    try { const r = await fetch(`${HELPER}/ping`, { signal: AbortSignal.timeout(1500) }); return r.ok; } catch { return false; }
-  };
-
-  async function pushHelper() {
-    try {
-      const r = await fetch(`${HELPER}/activity`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clientId, activity: wanted }) });
-      const d = await r.json().catch(() => ({}));
-      if (stopped) return;
-      if (r.ok) status("connected");
-      else status(d.error === "no-discord" ? "no-discord" : "error", d.error === "no-discord" ? "" : d.error);
-    } catch { helperUp = false; }
-  }
-
-  async function check() {
-    if (stopped) return;
-    const up = await ping();
-    if (stopped) return;
-    if (up && !helperUp) {
-      helperUp = true;
-      if (rpc) { rpc.stop(); rpc = null; }
-      pushHelper();
-    } else if (!up) {
-      helperUp = false;
-      if (!rpc) rpc = createBrowserRpc({ clientId, onStatus: (s, d) => { if (s !== "off" && !helperUp) status(s, d); } });
-    }
-    timer = setTimeout(check, helperUp ? 15000 : 8000);
-  }
-
-  status("connecting");
-  check();
-
-  return {
-    set(activity) {
-      wanted = activity;
-      if (helperUp) pushHelper(); else rpc?.set(activity);
-    },
-    stop() {
-      stopped = true;
-      clearTimeout(timer);
-      if (helperUp) fetch(`${HELPER}/activity`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clientId, activity: null }) }).catch(() => {});
-      rpc?.stop();
-      onStatus("off");
     },
   };
 }

@@ -1657,7 +1657,7 @@ function presenceLabel(status, es) {
   const [kind, detail] = String(status).split(/:(.*)/s);
   const origin = window.location.origin;
   const errors = {
-    "invalid-origin": es ? `Discord rechazó el origen. Ejecuta "npm run rpc" en tu PC (ayudante local) o agrega ${origin} en Developer Portal → OAuth2 → RPC Origins` : `Discord rejected the origin. Run "npm run rpc" on your PC (local helper) or add ${origin} under Developer Portal → OAuth2 → RPC Origins`,
+    "invalid-origin": es ? `Discord rechazó el origen. Agrega ${origin} en Developer Portal → OAuth2 → RPC Origins, guarda y reinicia Discord por completo (salir desde la bandeja)` : `Discord rejected the origin. Add ${origin} under Developer Portal → OAuth2 → RPC Origins, save, and fully quit and reopen Discord`,
     "invalid-client": es ? "Discord no reconoce el Client ID (revisa DISCORD_CLIENT_ID)" : "Discord doesn’t recognise the Client ID (check DISCORD_CLIENT_ID)",
     "invalid-version": es ? "Discord rechazó la versión del RPC" : "Discord rejected the RPC version",
     "invalid-encoding": es ? "Discord rechazó la codificación del RPC" : "Discord rejected the RPC encoding",
@@ -1669,7 +1669,7 @@ function presenceLabel(status, es) {
     authorizing: es ? "Acepta el permiso en la ventana de Discord" : "Accept the prompt in the Discord window",
     connected: es ? "Conectado: se mostrará mientras reproduces" : "Connected: shown while you play",
     reconnecting: es ? `Discord cerró la conexión${detail ? ` (código ${detail})` : ""}. Reintentando…` : `Discord closed the connection${detail ? ` (code ${detail})` : ""}. Retrying…`,
-    "no-discord": es ? "No encuentro Discord de escritorio abierto en este equipo (ábrelo; para usar el ayudante: npm run rpc)" : "Can’t find the Discord desktop app on this device (open it; helper: npm run rpc)",
+    "no-discord": es ? "No encuentro Discord de escritorio abierto en este equipo" : "Can’t find the Discord desktop app on this device",
     error: errors[detail] || (es ? `No se pudo conectar${detail ? `: ${detail}` : ""}` : `Couldn’t connect${detail ? `: ${detail}` : ""}`),
   };
   return map[kind] || "";
