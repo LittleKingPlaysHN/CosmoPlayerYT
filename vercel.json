@@ -1,6 +1,5 @@
 {
   "outputDirectory": "client/www",
-  "functions": {
-    "api/**/*.js": { "maxDuration": 30 }
-  }
+  "functions": { "api/**/*.js": { "maxDuration": 30 } },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
 }
