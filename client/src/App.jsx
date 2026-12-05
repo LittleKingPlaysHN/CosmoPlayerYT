@@ -21,7 +21,8 @@ import {
   trackKey,
 } from "./api.js";
 import { GENRES } from "./genres.js";
-import { linkPresence, setActivity, revokePresence, sanitizeActivity } from "./presence.js";
+import { createPresence, buildActivity } from "../presence.js";
+
 import {
   BackIcon,
   BrowseIcon,
@@ -70,8 +71,13 @@ const LS_SYNCED = "mc-synced-user";
 const DEFAULT_ACCENT = "#892bfd";
 const YT_SCRIPT = "https://www.youtube.com/iframe_api";
 
-const statusFor = (err) =>
-  err.code === "no-discord" ? 503 : err.code === "relink" ? 409 : err.status || 500;
+// ...
+useEffect(() => {
+  if (!presenceEnabled) return;
+  const presence = createPresence({ onStatus: setPresenceStatus });
+  presence.set(currentTrack ? buildActivity(currentTrack, { currentTime, duration }) : null);
+  return () => presence.stop();
+}, [presenceEnabled, currentTrack, currentTime, duration]);
 
 function loadJson(key, fallback) {
   try {
