@@ -1,5 +1,4 @@
-// presence.js — Puente IPC con el cliente de Discord de escritorio.
-// Requiere Discord abierto en el mismo equipo donde corre este servidor.
+
 import crypto from "node:crypto";
 import net from "node:net";
 import { getRpcToken, setRpcToken, clearRpcToken } from "./db.js";
@@ -7,7 +6,7 @@ import { getRpcToken, setRpcToken, clearRpcToken } from "./db.js";
 const API = "https://discord.com/api/v10";
 const RPC_SCOPES = "identify rpc rpc.activities.write";
 const RPC_REDIRECT = "http://127.0.0.1";
-const MIN_GAP = 4200;        // 5 updates / 20 s
+const MIN_GAP = 4200;        
 const IDLE_MS = 10 * 60_000;
 const CONNECT_TIMEOUT = 5000;
 
@@ -26,7 +25,6 @@ const PIPE_PATHS = Array.from({ length: 10 }, (_, i) =>
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const fail = (code, status = 500, message = code) => Object.assign(new Error(message), { code, status });
 
-// ---- cifrado del token en reposo ----
 const encKey = () =>
   crypto.createHash("sha256")
     .update(`rpc:${process.env.SESSION_SECRET || process.env.DISCORD_CLIENT_SECRET || "cosmo"}`)
@@ -46,7 +44,6 @@ function unseal(str) {
   return JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString("utf8"));
 }
 
-// ---- transporte IPC ----
 function openPipe() {
   return new Promise((resolve, reject) => {
     let i = 0;
@@ -159,7 +156,6 @@ class Rpc {
   }
 }
 
-// ---- OAuth ----
 async function exchange(params) {
   const res = await fetch(`${API}/oauth2/token`, {
     method: "POST",
@@ -199,7 +195,6 @@ async function refreshToken(userId, rec) {
   }
 }
 
-// ---- estado por usuario ----
 const states = new Map();
 
 function state(userId) {
@@ -252,7 +247,6 @@ async function authenticate(userId) {
   return s.connecting;
 }
 
-// Consentimiento explícito: abre el diálogo dentro del cliente de Discord.
 export async function linkPresence(userId) {
   if (!configured()) throw fail("no-discord", 503);
   const rpc = await Rpc.connect();

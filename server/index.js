@@ -215,7 +215,6 @@ function parseDuration(text) {
   return parts.reduce((acc, n) => acc * 60 + n, 0);
 }
 
-// Búsqueda directa en YouTube (misma idea que NexusMusic): sin yt-dlp ni binarios.
 async function runInnertubeSearch(query) {
   const res = await fetch("https://www.youtube.com/youtubei/v1/search?prettyPrint=false", {
     method: "POST",
@@ -258,7 +257,7 @@ async function searchYoutubeVideos(query) {
     videos = await runInnertubeSearch(query);
   } catch (err) {
     console.warn("[youtube] búsqueda directa falló:", err.message);
-    videos = await runYtDlpSearch(query); // respaldo opcional si existe yt-dlp
+    videos = await runYtDlpSearch(query);
   }
   youtubeVideoSearchCache.set(key, { at: Date.now(), videos });
   if (youtubeVideoSearchCache.size > 80) {
@@ -663,7 +662,6 @@ const server = http.createServer(async (req, res) => {
 process.on("uncaughtException", (e) => console.error("uncaught", e));
 process.on("unhandledRejection", (e) => console.error("unhandled", e));
 
-// En Vercel no se abre puerto: las rutas /api/* las atiende api/[...path].js
 if (!process.env.VERCEL) {
   server.listen(PORT, "0.0.0.0", () => {
     console.log(`Monochrome listening on ${PORT} (YouTube iframe mode)`);

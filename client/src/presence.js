@@ -1,5 +1,4 @@
-// Presencia "Escuchando …" en Discord. El navegador habla solo con tu servidor;
-// el servidor habla con Discord por IPC. Requiere Discord de escritorio abierto.
+
 export function createPresence({ onStatus = () => {}, autoLink = true } = {}) {
   let stopped = false;
   let wanted = null;

@@ -1,5 +1,5 @@
 {
-  "name": "monochrome",
+  "name": "monochrome - COSMO PLAYER",
   "private": true,
   "version": "1.0.0",
   "start": "node index.js",

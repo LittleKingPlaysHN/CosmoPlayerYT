@@ -1469,23 +1469,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   to { transform: rotate(360deg); }
 }
 
-/* Títulos con Chillax Bold */
 h1, h2, h3, .page-title, .section-head h2, .hero h1,
 .video-results-head h2, .video-player-heading h2 {
   font-weight: 700;
 }
-
-/* ==========================================================================
-   COSMO · TEMA MORADO v2  (limpio: sin exceso de blur ni sombras)
-   Todo se tiñe con el color de acento. Tema claro y fondo "Sólido" no se tocan.
-   ========================================================================== */
 
 :root {
   --accent: #892bfd;
   --accent-rgb: 137 43 253;
 }
 
-/* ---------- Colores base (tema oscuro) ---------- */
 :root:not([data-theme="white"]) {
   --card: color-mix(in srgb, var(--accent) 7%, #0f0d17);
   --secondary: color-mix(in srgb, var(--accent) 10%, #17141f);
@@ -1505,14 +1498,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
   --border: color-mix(in srgb, var(--accent) 30%, #1d1a2a);
 }
 
-/* ==========================================================================
-   FONDOS (cada modo se ve distinto)
-   · Cálido  = seda oscura, una cinta diagonal que brilla
-   · Aurora  = olas anchas y luminosas que fluyen de lado a lado
-   · Sólido  = color plano (sin cambios)
-   ========================================================================== */
-
-/* ---- CÁLIDO (seda) ---- */
 :root:not([data-theme="white"]):not([data-background="solid"]) .app {
   background:
     radial-gradient(ellipse 70% 55% at 85% 12%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
@@ -1793,12 +1778,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
   .player .now .ph, .player .now img { width: 40px; height: 40px; }
 }
 
-/* ==========================================================================
-   COSMO · v3  — vidrio más notable, animaciones, selector de idioma,
-   botones de créditos, tarjeta de letras
-   ========================================================================== */
-
-/* ---------- VIDRIO (tema oscuro) ---------- */
 :root:not([data-theme="white"]) {
   --glass: color-mix(in srgb, var(--accent) 12%, rgb(16 10 34 / .36));
   --sheen: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / .06) 36%, rgb(255 255 255 / .02) 62%, rgb(255 255 255 / .12));
@@ -1847,7 +1826,7 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
 }
-/* brillo de vidrio sobre los tiles de género */
+
 .genre-tile::after {
   content: "";
   position: absolute;
@@ -1860,7 +1839,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 }
 .genre-tile .g-name { z-index: 2; }
 
-/* ---------- TARJETAS (con marco de vidrio) ---------- */
 .card, .discovery-scroll .card {
   flex: 0 0 184px;
   width: 184px;
@@ -1879,7 +1857,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 @media (max-width: 900px) { .card, .discovery-scroll .card { flex-basis: 162px; width: 162px; } }
 @media (max-width: 560px) { .card, .discovery-scroll .card { flex-basis: 150px; width: 150px; padding: 8px; } }
 
-/* ---------- ANIMACIONES AL PASAR EL MOUSE ---------- */
 .card:hover, .discovery-scroll .card:hover {
   transform: translateY(-10px) scale(1.04);
   border-color: var(--glow, var(--accent));
@@ -1912,7 +1889,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 .sidebar .nav-btn:hover { transform: translateY(-2px); }
 .icon-btn:hover { transform: scale(1.12); }
 
-/* ---------- ANIMACIÓN AL APARECER (scroll) ---------- */
 .rv:not(.in) { opacity: 0; }
 .rv.in {
   animation: cosmo-reveal .8s var(--ease-out) backwards;
@@ -1925,7 +1901,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 :root[data-motion="off"] .rv:not(.in) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .rv:not(.in) { opacity: 1; } }
 
-/* ---------- SELECTOR DE IDIOMA ---------- */
 .lang-menu { position: relative; flex: 0 0 auto; }
 .lang-trigger {
   display: inline-flex; align-items: center; gap: 8px;
@@ -1965,7 +1940,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 .lang-option.selected:hover { transform: none; }
 .lang-option.selected small { color: #6b6678; }
 
-/* ---------- BOTONES DE CRÉDITOS ---------- */
 :root:not([data-theme="white"]) .credit-button {
   display: inline-flex; align-items: center; gap: 9px;
   height: 38px; min-height: 38px; padding: 0 14px 0 17px;
@@ -1986,22 +1960,13 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 .credit-button:hover svg { transform: translate(3px, -3px); }
 .credit-links { gap: 10px; }
 
-/* secciones de Ajustes como paneles de vidrio redondeados */
 .settings-section { padding: 12px 10px 8px; margin: 0 0 18px; border-radius: 22px; overflow: hidden; }
 .settings-section:last-child { margin-bottom: 0; padding-bottom: 8px; }
 .settings-section > h2 { padding: 4px 16px 6px; margin: 4px 0 2px; }
 .settings-section .row { border-radius: 14px; }
 
-/* espacio para que las tarjetas no se recorten al subir con el mouse */
 .h-scroll, .discovery-scroll { padding: 22px 20px 26px 10px; margin-top: -22px; }
 
-
-/* ==========================================================================
-   AJUSTES v4 — artistas redondos, filas sin recortes, móvil
-   ========================================================================== */
-
-/* ---------- FILAS HORIZONTALES: sin cortes ni sombra oscura ---------- */
-/* La fila ocupa todo el ancho (sangra hasta el borde del contenido) y se desvanece suavemente en las orillas */
 .h-scroll, .discovery-scroll {
   margin-left: -28px; margin-right: -28px;
   padding: 24px 28px 30px 28px;
@@ -2016,7 +1981,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 .h-scroll.dragging .card { pointer-events: none; transition: none; }
 .h-scroll[style*="wrap"] { -webkit-mask-image: none; mask-image: none; margin-left: 0; margin-right: 0; padding-inline: 0; }
 
-/* sombra del hover más suave: ya no deja una banda oscura */
 .card:hover, .discovery-scroll .card:hover {
   transform: translateY(-6px) scale(1.02);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 10px 22px rgb(0 0 0 / .18);
@@ -2024,7 +1988,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
 .card:hover .art, .discovery-scroll .card:hover .art { box-shadow: 0 6px 14px rgb(0 0 0 / .18); }
 :root:not([data-theme="white"]) .card { box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 4px 10px rgb(0 0 0 / .1); }
 
-/* ---------- ARTISTAS: tarjetas redondas ---------- */
 .card.artist, .discovery-scroll .card.artist {
   background: none; border: 0; box-shadow: none;
   -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -2049,7 +2012,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
   .h-scroll, .discovery-scroll { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; scroll-padding-inline: 20px; }
 }
 
-/* ---------- MÓVIL ---------- */
 @media (max-width: 900px) {
   .h-scroll, .discovery-scroll {
     margin-left: -14px; margin-right: -14px;
@@ -2059,7 +2021,7 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
     -webkit-mask-image: none; mask-image: none;
   }
   .h-scroll .card { scroll-snap-align: start; }
-  /* se quita la línea que separaba el reproductor de la barra inferior y se unen visualmente */
+
   .mobile-nav, :root:not([data-theme="white"]) .mobile-nav {
     border-top: 0 !important; box-shadow: none !important;
     background: linear-gradient(180deg, transparent, rgb(8 5 20 / .35) 40%) !important;
@@ -2080,7 +2042,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
   .card.artist, .discovery-scroll .card.artist { flex-basis: 120px; width: 120px; }
 }
 
-/* ---------- MÓVIL v2: mini-reproductor compacto ---------- */
 @media (max-width: 900px) {
   :root { --player-h: 84px; --mobile-nav-h: 56px; }
   .player {
@@ -2106,7 +2067,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
   .extras .icon-btn { width: 34px; height: 34px; }
   .controls .seek { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; gap: 8px; font-size: 10.5px; }
 
-  /* cola y letras como hoja inferior legible */
   .drawer {
     height: min(52dvh, 420px);
     background: rgb(20 13 40 / .94) !important;
@@ -2118,7 +2078,6 @@ h1, h2, h3, .page-title, .section-head h2, .hero h1,
   .mobile-nav { padding-top: 4px; }
 }
 
-/* ---------- Cuenta de Discord (Ajustes) ---------- */
 .account-user { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .account-user img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: 0 0 44px; box-shadow: 0 0 0 2px rgb(255 255 255 / .22); }
 .account-alert { margin: 4px 16px 8px; padding: 10px 14px; border-radius: 12px; font-size: 13px; background: rgb(255 90 90 / .16); border: 1px solid rgb(255 120 120 / .4); }

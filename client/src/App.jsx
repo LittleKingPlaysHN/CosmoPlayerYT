@@ -51,12 +51,12 @@ const LS_LIKED = "mc-liked";
 const LS_RECENT = "mc-recent";
 const LS_VOL = "mc-vol";
 const LS_THEME = "mc-theme";
-const LS_ACCENT = "mc-accent-v2"; // v2: aplica el morado por defecto aunque ya hubiera otro color guardado
+const LS_ACCENT = "mc-accent-v2";
 const LS_BACKGROUND = "mc-background";
 const LS_EFFECTS = "mc-effects";
 const LS_LANGUAGE = "mc-language";
-const LS_FONT = "mc-font-v2"; // v2: fuerza Chillax por defecto aunque ya hubiera otra guardada
-// Para añadir otra fuente: copia el archivo a client/public, declara su @font-face y agrega una línea aquí.
+const LS_FONT = "mc-font-v2"; 
+
 const FONT_OPTIONS = [
   ["chillax", "Chillax", '"Chillax", Inter, "Noto Sans", system-ui, sans-serif'],
   ["inter", "Inter", 'Inter, "Noto Sans", system-ui, sans-serif'],
@@ -151,7 +151,6 @@ const LANGUAGES = [
 ];
 
 function Flag({ code }) {
-  // Banderas vivas: se recortan en círculo mostrando la parte central (España) o la izquierda con el cantón (EE. UU.)
   const stars = [];
   for (let r = 0; r < 9; r++) {
     const cols = r % 2 === 0 ? 6 : 5;
@@ -270,12 +269,12 @@ export default function App() {
   const ytLoading = useRef(false);
   const pendingRef = useRef(null);
   const audioRef = useRef(null);
-  const modeRef = useRef("youtube"); // "youtube" | "audio"
+  const modeRef = useRef("youtube");
   if (!audioRef.current && typeof Audio !== "undefined") {
     audioRef.current = new Audio();
     audioRef.current.preload = "auto";
   }
-  // Motor unificado: YouTube (iframe) o audio directo (Audius), como en NexusMusic
+
   const engine = useMemo(
     () => ({
       play() {
@@ -407,7 +406,6 @@ export default function App() {
     localStorage.setItem(LS_RECENT, JSON.stringify(recent.slice(0, 80)));
   }, [recent]);
 
-  // ---------- Cuenta de Discord: carga y guardado en MySQL ----------
   timeRef.current = currentTime;
 
   useEffect(() => { localStorage.setItem(LS_PRESENCE, presenceOn ? "on" : "off"); }, [presenceOn]);
@@ -451,7 +449,7 @@ export default function App() {
           if (cancelled) return;
           const sameDevice = localStorage.getItem(LS_SYNCED) === info.user.id;
           if (data) {
-            // primer inicio de sesión en este equipo: se unen los datos locales con los de la cuenta
+         
             setLiked((prev) => (sameDevice ? data.liked : mergeBy(data.liked, prev, 400)));
             setRecent((prev) => (sameDevice ? data.recent : mergeBy(prev, data.recent, 80)));
             applySettings(data.settings);
@@ -484,7 +482,6 @@ export default function App() {
     setAccount((a) => ({ ...a, user: null }));
   }, []);
 
-  // ---------- Presencia de Discord ("Escuchando …") ----------
   useEffect(() => {
     if (!presenceOn || !account.user || !account.clientId) {
       presenceRef.current?.stop();
@@ -546,7 +543,6 @@ export default function App() {
   const viewRef = useRef(view);
   useEffect(() => { viewRef.current = view; }, [view]);
 
-  // La búsqueda se lanza solo cuando cambia el texto (no al cambiar de pantalla)
   useEffect(() => {
     let cancelled = false;
     const t = setTimeout(() => {
@@ -788,7 +784,7 @@ export default function App() {
     setLyrics(null);
     setLyricsStatus("loading");
     if (current.source === "audius") {
-      // Audius: audio directo, sin iframe ni anuncios
+
       modeRef.current = "audio";
       candidatesRef.current = [];
       pendingRef.current = null;
@@ -851,7 +847,6 @@ export default function App() {
       navigator.mediaSession.setActionHandler("previoustrack", () => skip(-1));
       navigator.mediaSession.setActionHandler("nexttrack", () => skip(1));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current && trackKey(current)]);
 
   useEffect(() => {
@@ -945,7 +940,7 @@ export default function App() {
       const data = await loadCollection(item.url);
       setCollection(data);
     } catch {
-      /* keep header */
+
     } finally {
       setCollectionLoading(false);
     }
@@ -970,7 +965,6 @@ export default function App() {
     track.style.transform = `translate3d(0, ${-y}px, 0)`;
   }, [lyricIndex, panel, lrc.length, lyricsStatus]);
 
-  // Animación de aparición al hacer scroll (cards, filas, secciones)
   useEffect(() => {
     const main = document.querySelector(".main");
     if (!main || !("IntersectionObserver" in window)) return undefined;
@@ -1024,7 +1018,6 @@ export default function App() {
             setGenres((prev) => (prev.some((x) => x.id === d.genre.id) ? prev : [...prev, d.genre]));
           }
         } catch {
-          /* skip */
         }
       }
     });

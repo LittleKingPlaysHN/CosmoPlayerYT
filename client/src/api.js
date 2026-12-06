@@ -23,7 +23,7 @@ export const loadGenreMeta = (id) => apiGet(`/api/genre-meta?id=${encodeURICompo
 
 export async function resolveTrack(track) {
   if (!track) return [];
-  if (track.source === "audius") return []; // se reproduce directo con <audio>
+  if (track.source === "audius") return [];
   if (track.source === "youtube" && /^[\w-]{11}$/.test(track.id || "")) return [track.id];
   const p = new URLSearchParams({
     title: track.title || "",
@@ -83,7 +83,7 @@ export function parseLrc(text) {
 export function trackKey(t) {
   return `${t.source || ""}:${t.id}`;
 }
-// ---- Cuenta de Discord y datos del usuario ----
+
 export const authMe = () => apiGet("/api/auth/me");
 export const authLogout = () => fetch("/api/auth/logout", { method: "POST" });
 export const loadUserData = () => apiGet("/api/user/data");

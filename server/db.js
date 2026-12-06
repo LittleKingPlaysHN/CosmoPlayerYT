@@ -20,13 +20,8 @@ const SCHEMA = [
   ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
 ];
 
-// Para tablas cosmo_users que ya existían sin la columna rpc_token.
-// Si la columna ya existe, MySQL responde con error 1060 y se ignora.
 const MIGRATIONS = [`ALTER TABLE cosmo_users ADD COLUMN rpc_token LONGTEXT NULL`];
 
-// Vercel (serverless): el MySQL del hosting solo permite pocas conexiones (max_user_connections).
-// Por eso NO se mantiene un pool: cada consulta abre una conexión, la usa y la cierra,
-// y como máximo hay MAX_CONN abiertas a la vez por instancia.
 const MAX_CONN = 2;
 let active = 0;
 const waiting = [];
